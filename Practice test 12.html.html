@@ -1,0 +1,1093 @@
+MÃ NGUỒN HTML – ONLINE PRACTICE TEST (ĐẶNG THANH BÌNH)
+Hướng dẫn nhanh: Sao chép toàn bộ đoạn mã HTML bên dưới (từ <!DOCTYPE html> đến </html>), dán vào Notepad hoặc trình soạn thảo code và lưu lại với đuôi .html (ví dụ: practice-test.html).
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ONLINE PRACTICE TEST - ĐẶNG THANH BÌNH</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-light: #eff6ff;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* ===== INTRO SCREEN ===== */
+    .intro-card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
+      margin-top: 12px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .badge-brand {
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.3px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .badge-connected {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #86efac;
+      font-weight: 600;
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .dot-green {
+      width: 8px;
+      height: 8px;
+      background: #16a34a;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.25);
+    }
+
+    .intro-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .intro-subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .meta-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .meta-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .meta-value {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .rules-box {
+      background: var(--warning-bg);
+      border: 1px solid #fcd34d;
+      border-left: 5px solid #d97706;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+
+    .rules-box h3 {
+      font-size: 0.95rem;
+      color: #92400e;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rules-box ul {
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: #78350f;
+    }
+
+    .rules-box li {
+      margin-bottom: 5px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .required {
+      color: var(--danger);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 1rem;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #fff;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 16px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #fff;
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.28);
+      transition: transform 0.1s, opacity 0.2s;
+      margin-top: 6px;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .draft-notice {
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-link-danger {
+      background: none;
+      border: none;
+      color: var(--danger);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* ===== QUIZ SCREEN ===== */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #cbd5e1;
+      padding: 10px 14px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    .header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .student-info-mini {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stats-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .timer-pill {
+      background: #0f172a;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.5px;
+    }
+
+    .timer-pill.warning {
+      background: var(--danger);
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+
+    .leave-pill {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid #fcd34d;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
+    }
+
+    .nav-grid {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .nav-grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-btn {
+      flex: 0 0 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-btn.answered {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .nav-btn.active {
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.25);
+      border-color: var(--primary);
+    }
+
+    .passage-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+      color: #1e293b;
+    }
+
+    .passage-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .passage-card p {
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+
+    .passage-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .question-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      border: 1px solid #e2e8f0;
+      scroll-margin-top: 105px;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .q-num {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .q-text {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 14px;
+      min-height: 54px;
+      background: #fff;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.98rem;
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:active {
+      transform: scale(0.99);
+    }
+
+    .option-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid #cbd5e1;
+    }
+
+    .option-btn.selected {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: #1e3a8a;
+      font-weight: 600;
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .submit-bar {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin: 20px 0 36px;
+      border: 1px solid #e2e8f0;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    .progress-text {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #15803d, #16a34a);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(21, 128, 61, 0.25);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* ===== WARNING TOAST ===== */
+    .toast-warning {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 480px;
+      background: #991b1b;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      z-index: 999;
+      text-align: center;
+    }
+
+    /* ===== RESULT SCREEN ===== */
+    .result-card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 28px 20px;
+      margin-top: 24px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+
+    .score-circle {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      margin: 16px auto;
+      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 20px rgba(29, 78, 216, 0.3);
+    }
+
+    .score-number {
+      font-size: 2.5rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .score-scale {
+      font-size: 0.85rem;
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+
+    .result-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      font-size: 0.93rem;
+      text-align: left;
+    }
+
+    .result-table td {
+      padding: 11px 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .result-table td:last-child {
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .sync-status {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+
+    .sync-pending {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .sync-ok {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #86efac;
+    }
+
+    .sync-err {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+    }
+
+    @media (min-width: 640px) {
+      .options-list {
+        grid-template-columns: 1fr 1fr;
+      }
+      .intro-card {
+        padding: 32px 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== MÀN HÌNH 1: GIỚI THIỆU & NHẬP THÔNG TIN ===== -->
+  <div id="introScreen" class="container">
+    <div class="intro-card">
+      <div class="badge-row">
+        <span class="badge-brand">PRACTICE TEST-ĐẶNG THANH BÌNH</span>
+        <span class="badge-connected"><span class="dot-green"></span>Đã kết nối bảng điểm GV - ĐẶNG THANH BÌNH</span>
+      </div>
+
+      <h1 class="intro-title">ONLINE PRACTICE TEST</h1>
+      <p class="intro-subtitle">Bài tập trắc nghiệm Đọc hiểu &amp; Điền từ Tiếng Anh THPT (10 câu hỏi).</p>
+
+      <div class="meta-grid">
+        <div class="meta-box">
+          <div class="meta-label">Số câu</div>
+          <div class="meta-value">10 câu</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Thời gian làm bài</div>
+          <div class="meta-value">20 PHÚT CHO 10 CÂU</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Thang điểm</div>
+          <div class="meta-value">10 điểm</div>
+        </div>
+      </div>
+
+      <div class="rules-box">
+        <h3>⚠️ Quy định phòng thi trực tuyến</h3>
+        <ul>
+          <li><strong>Đồng hồ thời gian thực:</strong> Đếm ngược 20 phút cố định trên đầu màn hình; hết giờ hệ thống tự động thu bài.</li>
+          <li><strong>Tự động lưu nháp:</strong> Mọi đáp án bạn chọn được lưu tự động trên máy; nếu vô tình tải lại trang, bài làm vẫn được giữ nguyên.</li>
+          <li><strong>Chống gian lận:</strong> Hệ thống tự động ghi nhận số lần rời màn hình / chuyển tab / thoát ứng dụng và gửi kèm về bảng điểm giáo viên.</li>
+        </ul>
+      </div>
+
+      <div id="draftNotice" class="draft-notice hidden">
+        <span>📌 Phát hiện bài làm nháp đang dở dang trên thiết bị này.</span>
+        <button type="button" class="btn-link-danger" onclick="clearDraft()">Xóa nháp</button>
+      </div>
+
+      <form id="startForm" onsubmit="handleStart(event)">
+        <div class="form-group">
+          <label for="studentName">Họ và Tên học sinh <span class="required">*</span></label>
+          <input type="text" id="studentName" class="form-control" placeholder="Ví dụ: Nguyễn Văn An" required>
+        </div>
+
+        <div class="form-group">
+          <label for="studentClass">Lớp <span class="required">*</span></label>
+          <input type="text" id="studentClass" class="form-control" placeholder="Ví dụ: 12A1" required>
+        </div>
+
+        <button type="submit" class="btn-primary">LƯU THÔNG TIN &amp; VÀO THI</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== MÀN HÌNH 2: LÀM BÀI ===== -->
+  <div id="quizScreen" class="hidden">
+    <header class="sticky-header">
+      <div class="header-inner">
+        <div class="header-top">
+          <div class="student-info-mini" id="displayStudentInfo"></div>
+          <div class="stats-mini">
+            <span class="leave-pill" id="leaveCountBadge">Rời màn hình: 0</span>
+            <span class="timer-pill" id="timerDisplay">20:00</span>
+          </div>
+        </div>
+        <div class="nav-grid" id="navGrid"></div>
+      </div>
+    </header>
+
+    <main class="container" id="quizContent"></main>
+
+    <div class="container">
+      <div class="submit-bar">
+        <div class="progress-text" id="progressText">Đã trả lời: 0 / 10 câu</div>
+        <button type="button" id="submitBtn" class="btn-submit" onclick="confirmSubmit()">NỘP BÀI &amp; GỬI ĐIỂM</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MÀN HÌNH 3: KẾT QUẢ ===== -->
+  <div id="resultScreen" class="container hidden">
+    <div class="result-card">
+      <div class="badge-row" style="justify-content:center;">
+        <span class="badge-brand">PRACTICE TEST-ĐẶNG THANH BÌNH</span>
+      </div>
+      <h2 style="font-size:1.4rem; margin-bottom:4px;">Đã hoàn thành bài thi!</h2>
+      <p style="color:var(--muted); font-size:0.9rem;">Hệ thống không hiển thị đáp án đúng và lời giải.</p>
+
+      <div class="score-circle">
+        <div class="score-number" id="resScore">0</div>
+        <div class="score-scale">/ 10 điểm</div>
+      </div>
+
+      <table class="result-table">
+        <tr>
+          <td>Họ và Tên</td>
+          <td id="resName">-</td>
+        </tr>
+        <tr>
+          <td>Lớp</td>
+          <td id="resClass">-</td>
+        </tr>
+        <tr>
+          <td>Số câu đúng</td>
+          <td id="resCorrect">0 / 10</td>
+        </tr>
+        <tr>
+          <td>Số lần rời màn hình</td>
+          <td id="resLeaves">0 lần</td>
+        </tr>
+      </table>
+
+      <div id="syncStatus" class="sync-status sync-pending">
+        ⏳ Đang gửi kết quả về bảng điểm GV - ĐẶNG THANH BÌNH...
+      </div>
+
+      <button type="button" id="retrySendBtn" class="btn-primary hidden" style="margin-top:14px;" onclick="sendResultsToSheet()">
+        GỬI LẠI ĐIỂM
+      </button>
+    </div>
+  </div>
+
+  <div id="warningToast" class="toast-warning hidden"></div>
+
+  <script>
+    // Đường link Web App Google Apps Script
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwwcuH9BvI4SBlB4ZEHq9l6-CSTij5W7sTRTtLyH1IVlS916I8BkWiVuQPokT2UO4sh/exec";
+    const STORAGE_KEY = "practice_test_dtb_draft_v1";
+    const TOTAL_TIME_SECONDS = 20 * 60; // 20 phút
+
+    // Dữ liệu đoạn văn & câu hỏi (đã tích hợp từ đề thi)
+    const PASSAGES = {
+      p1: {
+        title: "Read the following passage and mark the letter A, B, C, or D to choose the word or phrase that best fits each of the numbered blanks from 1 to 5.",
+        html: `
+          <p>Isaac Newton (1643 – 1727) and Albert Einstein (1897 – 1955) are regarded as two of the most important scientists of all time. They also share some similarities.</p>
+          <p>Both Einstein and Newton were described as lonely children who lacked social skills, but had a <strong>(1) _______</strong> for complex topics. Einstein dropped out of school at the age of 15 because he felt bored and didn't like the teaching style. Similarly, Newton didn’t excel in school, <strong>(2) _______</strong> he completed his secondary education and managed to enter Cambridge University.</p>
+          <p>Both worked in the field of physics and maths, but in different time periods and <strong>(3) _______</strong> to our understanding of gravity. Newton was the first person to describe gravity and discover the basic laws of mechanics and motion. While Einstein agreed with some aspects of his theory, he showed that Newton was wrong about time and space, and came up with a new theory of gravity. Einstein also <strong>(4) _______</strong> the foundations of modern physics.</p>
+          <p>The scientific achievements of both Newton and Einstein are impressive, and there is still a debate about <strong>(5) _______</strong> made the bigger contribution to humankind.</p>
+        `
+      },
+      p2: {
+        title: "Read the following passage and mark the letter A, B, C, or D to indicate the correct answer to each of the questions from 6 to 10.",
+        html: `
+          <p>A biography is a narrative of a person's life written by another person. There are usually five main steps in writing a good biography.</p>
+          <p><strong>1. Choose a subject.</strong> Choosing the person you want to write about is, of course, the first step. This could be a celebrity or someone who is lesser known. You could also write about someone who is still alive or someone who is dead. Most importantly, choose a person who has had an impact on other people, or whose life is interesting.</p>
+          <p><strong>2. Get permission.</strong> Although you can still write about a person's life without his or her permission, it is always better to get <u>the subject's</u> agreement. This will not only help you in your research, but you will also avoid upsetting the person later on if he or she thinks your account is not true.</p>
+          <p><strong>3. Do your research.</strong> You can <u>obtain</u> information through primary sources, e.g. the subject's letters or other personal writings, and interviews with her or him. You can also use secondary sources prepared by someone who didn't know the subject or published at a later time.</p>
+          <p><strong>4. Choose a format.</strong> A biography is usually told in chronological or time order. However, you may also choose to organise the events by themes or specific achievements.</p>
+          <p><strong>5. Outline, write, and edit.</strong> It's a good idea to start with a detailed outline including your main points and the number of chapters. After that, write your first draft. Then revise and edit it until you've got a final version you are happy with.</p>
+          <p>Writing a biography is not easy, but it is worth the effort. A biography often influences or motivates people, and teaches valuable life lessons.</p>
+        `
+      }
+    };
+
+    const QUESTIONS = [
+      { id: 1, passage: "p1", text: "Blank (1):", options: { A: "passion", B: "battle", C: "genius", D: "childhood" }, answer: "A" },
+      { id: 2, passage: "p1", text: "Blank (2):", options: { A: "because", B: "so", C: "therefore", D: "although" }, answer: "D" },
+      { id: 3, passage: "p1", text: "Blank (3):", options: { A: "diagnosed", B: "contributed", C: "produced", D: "defeated" }, answer: "B" },
+      { id: 4, passage: "p1", text: "Blank (4):", options: { A: "dedicated", B: "cultivated", C: "established", D: "volunteered" }, answer: "C" },
+      { id: 5, passage: "p1", text: "Blank (5):", options: { A: "who", B: "whom", C: "when", D: "which" }, answer: "A" },
+      { id: 6, passage: "p2", text: "Which can best serve as the title of the passage?", options: { A: "Start to Write Today!", B: "Narrate Your Life Here", C: "How to Become a Writer", D: "Write a Good Biography" }, answer: "D" },
+      { id: 7, passage: "p2", text: "The word "the subject" in paragraph 3 refers to ______.", options: { A: "someone who is lesser known", B: "the person you want to write about", C: "someone who is dead", D: "a celebrity" }, answer: "B" },
+      { id: 8, passage: "p2", text: "According to the last paragraph, a biography can _______ people.", options: { A: "encourage and educate", B: "impact and entertain", C: "inspire and fascinate", D: "discourage and hinder" }, answer: "A" },
+      { id: 9, passage: "p2", text: "The word "obtain" in paragraph 4 is closest in meaning to ______.", options: { A: "apply", B: "admit", C: "acquire", D: "admire" }, answer: "C" },
+      { id: 10, passage: "p2", text: "Which of the following is TRUE according to the passage?", options: { A: "A biography should only be written in chronological order for ease of following.", B: "A biography can be written freely as you wish without following any template.", C: "The one you want to write about had better be influential or have a compelling life.", D: "If the person you're writing about has died, you won't need to get his or her permission." }, answer: "C" }
+    ];
+
+    let state = {
+      hoTen: "",
+      lop: "",
+      answers: {},
+      timeLeft: TOTAL_TIME_SECONDS,
+      soLanRoiManHinh: 0,
+      started: false,
+      submitted: false,
+      lastPayload: null
+    };
+
+    let timerInterval = null;
+
+    // Khởi tạo & kiểm tra nháp từ localStorage
+    function init() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (parsed && !parsed.submitted) {
+            state = { ...state, ...parsed };
+            document.getElementById("studentName").value = state.hoTen || "";
+            document.getElementById("studentClass").value = state.lop || "";
+            if (state.started) {
+              document.getElementById("draftNotice").classList.remove("hidden");
+            }
+          }
+        } catch (e) {
+          localStorage.removeItem(STORAGE_KEY);
+        }
+      }
+      renderQuiz();
+    }
+
+    function saveDraft() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        hoTen: state.hoTen,
+        lop: state.lop,
+        answers: state.answers,
+        timeLeft: state.timeLeft,
+        soLanRoiManHinh: state.soLanRoiManHinh,
+        started: state.started,
+        submitted: state.submitted
+      }));
+    }
+
+    function clearDraft() {
+      if (confirm("Bạn có chắc muốn xóa bài làm nháp để làm lại từ đầu?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        state.answers = {};
+        state.timeLeft = TOTAL_TIME_SECONDS;
+        state.soLanRoiManHinh = 0;
+        state.started = false;
+        state.submitted = false;
+        document.getElementById("draftNotice").classList.add("hidden");
+      }
+    }
+
+    function handleStart(e) {
+      e.preventDefault();
+      const name = document.getElementById("studentName").value.trim();
+      const cls = document.getElementById("studentClass").value.trim();
+      if (!name || !cls) {
+        alert("Vui lòng nhập đầy đủ Họ và Tên học sinh và Lớp!");
+        return;
+      }
+
+      state.hoTen = name;
+      state.lop = cls;
+      state.started = true;
+      saveDraft();
+
+      document.getElementById("introScreen").classList.add("hidden");
+      document.getElementById("quizScreen").classList.remove("hidden");
+      document.getElementById("displayStudentInfo").textContent = `${state.hoTen} - ${state.lop}`;
+      updateLeaveBadge();
+      updateNavAndProgress();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quizContent");
+      const navGrid = document.getElementById("navGrid");
+      container.innerHTML = "";
+      navGrid.innerHTML = "";
+
+      let currentPassage = null;
+
+      QUESTIONS.forEach(q => {
+        // Nút điều hướng
+        const navBtn = document.createElement("button");
+        navBtn.type = "button";
+        navBtn.className = "nav-btn";
+        navBtn.id = `nav-btn-${q.id}`;
+        navBtn.textContent = q.id;
+        navBtn.onclick = () => {
+          document.getElementById(`question-${q.id}`).scrollIntoView({ behavior: "smooth", block: "start" });
+        };
+        navGrid.appendChild(navBtn);
+
+        // Hiển thị đoạn văn nếu chuyển sang đoạn mới
+        if (q.passage !== currentPassage) {
+          currentPassage = q.passage;
+          const pData = PASSAGES[currentPassage];
+          const pEl = document.createElement("div");
+          pEl.className = "passage-card";
+          pEl.innerHTML = `<div class="passage-title">${pData.title}</div>${pData.html}`;
+          container.appendChild(pEl);
+        }
+
+        // Hiển thị thẻ câu hỏi
+        const qCard = document.createElement("div");
+        qCard.className = "question-card";
+        qCard.id = `question-${q.id}`;
+
+        const optionsHtml = ["A", "B", "C", "D"].map(letter => {
+          const isSelected = state.answers[q.id] === letter ? "selected" : "";
+          return `
+            <button type="button" class="option-btn ${isSelected}" id="opt-${q.id}-${letter}" onclick="selectAnswer(${q.id}, '${letter}')">
+              <span class="option-letter">${letter}</span>
+              <span>${q.options[letter]}</span>
+            </button>
+          `;
+        }).join("");
+
+        qCard.innerHTML = `
+          <div class="q-header">
+            <span class="q-num">Question ${q.id}</span>
+            <div class="q-text">${q.text}</div>
+          </div>
+          <div class="options-list">${optionsHtml}</div>
+        `;
+        container.appendChild(qCard);
+      });
+    }
+
+    function selectAnswer(qId, letter) {
+      if (state.submitted) return;
+      state.answers[qId] = letter;
+
+      ["A", "B", "C", "D"].forEach(l => {
+        const btn = document.getElementById(`opt-${qId}-${l}`);
+        if (btn) btn.classList.toggle("selected", l === letter);
+      });
+
+      updateNavAndProgress();
+      saveDraft();
+    }
+
+    function updateNavAndProgress() {
+      let answeredCount = 0;
+      QUESTIONS.forEach(q => {
+        const navBtn = document.getElementById(`nav-btn-${q.id}`);
+        if (state.answers[q.id]) {
+          answeredCount++;
+          if (navBtn) navBtn.classList.add("answered");
+        } else {
+          if (navBtn) navBtn.classList.remove("answered");
+        }
+      });
+      document.getElementById("progressText").textContent = `Đã trả lời: ${answeredCount} / ${QUESTIONS.length} câu`;
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      renderTime();
+      timerInterval = setInterval(() => {
+        if (state.submitted) {
+          clearInterval(timerInterval);
+          return;
+        }
+        state.timeLeft--;
+        renderTime();
+        saveDraft();
+
+        if (state.timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert("Hết thời gian làm bài! Hệ thống sẽ tự động nộp bài.");
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function renderTime() {
+      const m = Math.floor(Math.max(0, state.timeLeft) / 60);
+      const s = Math.max(0, state.timeLeft) % 60;
+      const el = document.getElementById("timerDisplay");
+      el.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      if (state.timeLeft <= 120) {
+        el.classList.add("warning");
+      } else {
+        el.classList.remove("warning");
+      }
+    }
+
+    // Chống gian lận: đếm số lần rời màn hình / chuyển tab
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && state.started && !state.submitted) {
+        state.soLanRoiManHinh++;
+        updateLeaveBadge();
+        saveDraft();
+        showToast(`⚠️ Cảnh báo: Hệ thống đã ghi nhận bạn rời màn hình lần thứ ${state.soLanRoiManHinh}!`);
+      }
+    });
+
+    function updateLeaveBadge() {
+      document.getElementById("leaveCountBadge").textContent = `Rời màn hình: ${state.soLanRoiManHinh}`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("warningToast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 3500);
+    }
+
+    function confirmSubmit() {
+      const answered = Object.keys(state.answers).length;
+      const unanswered = QUESTIONS.length - answered;
+      const msg = unanswered > 0
+        ? `Bạn còn ${unanswered} câu chưa chọn đáp án. Bạn vẫn muốn nộp bài?`
+        : "Bạn đã hoàn thành đủ 10 câu. Xác nhận nộp bài?";
+      if (confirm(msg)) {
+        submitQuiz();
+      }
+    }
+
+    function submitQuiz() {
+      if (state.submitted) return;
+      state.submitted = true;
+      clearInterval(timerInterval);
+
+      let soCauDung = 0;
+      const chiTietObj = {};
+
+      QUESTIONS.forEach(q => {
+        const chon = state.answers[q.id] || "Trống";
+        const dung = chon === q.answer;
+        if (dung) soCauDung++;
+        chiTietObj[`Q${q.id}`] = chon;
+      });
+
+      const diem = Math.round((soCauDung / QUESTIONS.length) * 10 * 100) / 100;
+
+      state.lastPayload = {
+        hoTen: state.hoTen,
+        lop: state.lop,
+        diem: diem,
+        soCauDung: soCauDung,
+        soLanRoiManHinh: state.soLanRoiManHinh,
+        chiTiet: JSON.stringify(chiTietObj)
+      };
+
+      // Xóa nháp khi đã nộp
+      localStorage.removeItem(STORAGE_KEY);
+
+      // Hiển thị màn hình kết quả (KHÔNG hiển thị đáp án đúng và lời giải)
+      document.getElementById("quizScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.remove("hidden");
+      document.getElementById("resScore").textContent = diem;
+      document.getElementById("resName").textContent = state.hoTen;
+      document.getElementById("resClass").textContent = state.lop;
+      document.getElementById("resCorrect").textContent = `${soCauDung} / ${QUESTIONS.length}`;
+      document.getElementById("resLeaves").textContent = `${state.soLanRoiManHinh} lần`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      sendResultsToSheet();
+    }
+
+    async function sendResultsToSheet() {
+      const statusEl = document.getElementById("syncStatus");
+      const retryBtn = document.getElementById("retrySendBtn");
+      statusEl.className = "sync-status sync-pending";
+      statusEl.textContent = "⏳ Đang gửi kết quả về bảng điểm GV - ĐẶNG THANH BÌNH...";
+      retryBtn.classList.add("hidden");
+
+      try {
+        await fetch(WEB_APP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(state.lastPayload)
+        });
+        statusEl.className = "sync-status sync-ok";
+        statusEl.textContent = "✅ Đã gửi kết quả thành công về bảng điểm GV - ĐẶNG THANH BÌNH!";
+      } catch (err) {
+        statusEl.className = "sync-status sync-err";
+        statusEl.textContent = "❌ Chưa gửi được dữ liệu do lỗi mạng. Vui lòng bấm nút GỬI LẠI ĐIỂM.";
+        retryBtn.classList.remove("hidden");
+      }
+    }
+
+    // Khởi chạy
+    init();
+  </script>
+</body>
+</html>
